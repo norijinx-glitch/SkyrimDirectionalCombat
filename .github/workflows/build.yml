@@ -5,8 +5,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - name: Get libraries
+        shell: bash
+        run: |
+          git clone --depth 1 --branch ng --recurse-submodules --shallow-submodules https://github.com/alandtse/CommonLibVR.git lib/commonlibsse-ng
+          git clone --depth 1 --branch v1.89.9 https://github.com/ocornut/imgui.git lib/imgui
+          git clone --depth 1 https://github.com/TsudaKageyu/minhook.git lib/minhook
       - uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: latest
