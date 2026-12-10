@@ -171,14 +171,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 			if (!Err)
 			{
 				const auto Sys = std::chrono::clock_cast<std::chrono::system_clock>(Written);
-				try
-				{
-					Built = std::format("{:%Y-%m-%d %H:%M}", std::chrono::current_zone()->to_local(std::chrono::floor<std::chrono::minutes>(Sys)));
-				}
-				catch (...)
-				{
-					Built = std::format("{:%Y-%m-%d %H:%M} UTC", std::chrono::floor<std::chrono::minutes>(Sys));
-				}
+				Built = std::format("{:%Y-%m-%d %H:%M} UTC", std::chrono::floor<std::chrono::minutes>(Sys));
 			}
 		}
 	}
@@ -197,5 +190,3 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	RenderManager::Install();
 	return true;
 }
-
-
